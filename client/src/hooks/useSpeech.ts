@@ -350,7 +350,10 @@ export function useSpeech() {
         } else if (event.error === "network") {
           failure = "error";
           setError(
-            "No pude conectar con el servicio de reconocimiento de voz. Revisa tu conexión a internet y abre la app en Google Chrome o Microsoft Edge (con el archivo Iniciar Aula IA)."
+            // El navegador envía el audio a su servicio de voz (Google en Chrome, Microsoft en Edge).
+            // Falla sin internet, con VPN o bloqueadores, en redes que lo bloquean y en navegadores que
+            // no incluyen ese servicio (Brave, Opera o el navegador interno de WhatsApp).
+            "No pude conectar con el reconocimiento de voz del navegador. Abre la app en Google Chrome o Microsoft Edge (no en Brave, Opera ni dentro de WhatsApp), revisa tu internet y desactiva el VPN o el bloqueador de anuncios. Mientras tanto, puedes escribir tu orden."
           );
         } else if (event.error !== "no-speech" && event.error !== "aborted") {
           failure = "error";
